@@ -7,7 +7,7 @@
  * Bearbeiten, Verschieben und Duplizieren. Gibt es die Kennung nicht oder mehrfach, erscheint ein Hinweis
  * statt fremder Bedienelemente. Es wird nie nach Nummer oder Ähnlichkeit geraten.
  */
-const SRC_VERSION = '0.3.0';
+const SRC_VERSION = '0.3.1';
 const SRC_STORE = 'section-ref-card:v2:';
 const SRC_REPO = 'https://github.com/LinnFidelius/section-ref-card';
 
@@ -260,7 +260,7 @@ class SectionRefCard extends HTMLElement {
     this._config = c;
     this._key = SRC_STORE + JSON.stringify([c.dashboard || '', c.ref ? String(c.ref) : '', c.ref ? '' : c.anchor || '']);
     this._ensureRoot();
-    this._fetched = false; this._sec = null; this._clearCards(); this._note.hidden = true;
+    this._fetched = false; this._sec = null; this._clearCards(); this._note.hidden = true; this._note.innerHTML = '';
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(this._key) || 'null'); } catch (e) { cached = null; }
     if (cached?.sec && this._ready()) {
@@ -368,6 +368,7 @@ ${SRC_UI_CSS}</style><div class="grid"></div><div class="note" hidden></div>`;
   }
 
   _showNote(title, html, again) {
+    if (this._note.querySelector('.box')) return;                                     // Auswahl ist offen: nicht unter den Fingern wegnehmen
     this._note.hidden = false; this._note.className = 'note';
     this._note.innerHTML = `<b>${srcEsc(title)}</b>${html}`;
     if (again && this._hass?.user?.is_admin) {

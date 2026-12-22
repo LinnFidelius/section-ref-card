@@ -65,6 +65,15 @@ with sync_playwright() as pw:
     change('DASH.views[0].sections.splice(1,1)'); state('Alt: gelöscht, ähnliche bleibt: Hinweis', '', 'Quelle nicht gefunden')
     start({**A, 'anchor': 'switch.lampe, switch.fernseher'}); state('Alt: Merkmal passt auf zwei: Hinweis', '', 'nicht eindeutig')
     start(A); state('Nur Nummer: Hinweis', '', 'Kennung fehlt')
+    # Umstellen einer alten Konfiguration: Das Speichern der Kennung löst eine Aktualisierung aus, die Ausgabe muss stehen bleiben
+    for name, cfg in (('nur Nummer', A), ('Quelle fehlt', {'dashboard': 'dash-quelle', 'ref': 'weg-1'})):
+        start(cfg); c.locator('.again').click(); p.wait_for_timeout(60)
+        if name != 'nur Nummer': c.locator('[data-view="0"]').click()
+        c.locator('[data-sec="1"]').click(); c.locator('[data-mark]').click(); p.wait_for_timeout(120)
+        ok(f'Umstellen ({name}): Zeilen bleiben zum Kopieren stehen', c.locator('pre').count() == 1, ev('note()'))
+        ev('READY()'); p.wait_for_timeout(60); ok(f'Umstellen ({name}): auch nach Wiederverbinden', c.locator('pre').count() == 1)
+        ev("C.setConfig({type:'custom:section-ref-card',dashboard:'dash-quelle',ref:'gibtsnicht'})"); p.wait_for_timeout(60)
+        ok(f'Umstellen ({name}): neue Konfiguration zeigt wieder den Hinweis', 'Quelle nicht gefunden' in ev('note()'), ev('note()'))
     # Verbindung, Zwischenspeicher
     start(R, M); ev('OFFLINE=true;fire()'); p.wait_for_timeout(60); state('Quelle kurz nicht erreichbar: bleibt stehen', S)
     ev('OFFLINE=false;DASH.views[0].sections.splice(1,1);READY()'); p.wait_for_timeout(60); state('Nach Wiederverbinden verpasste Löschung erkannt', '', 'nicht gefunden')
