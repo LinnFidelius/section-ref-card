@@ -56,25 +56,46 @@ Mit HACS vor 2026.11 genauso über „Benutzerdefinierte Repositories“.
 
 Neue Versionen erscheinen als GitHub-Release. Der Marketplace zeigt sie als Update an; nach dem Aktualisieren die App bzw. den Browser neu laden.
 
-## Schnellstart
+## Schritt für Schritt einrichten
 
-Zuerst nur die leere Karte einfügen, in einer Strategy zum Beispiel als eigener Abschnitt:
+Beispiel mit einem Strategy-Dashboard. Das **Quell-Dashboard** ist ein normales Dashboard, in dem du den Abschnitt pflegst. Im **Ziel-Dashboard** soll er erscheinen.
 
-```yaml
-type: grid
-cards:
-  - type: custom:section-ref-card
-```
+1. **Quelle anlegen:** Im Quell-Dashboard den gewünschten Abschnitt bauen und speichern. Die Ansicht muss vom Typ „Abschnitte“ sein.
+2. **Leere Karte einfügen:** Im Editor des Ziel-Dashboards einen eigenen Abschnitt anlegen (in der simon42-Strategy unter „Eigene Sections“, mit einem frei gewählten Schlüssel) und nur das eintragen:
 
-Die Karte zeigt dann die Auswahl. Dashboard, Ansicht und Abschnitt wählen, „Kennung vergeben“ tippen und die Zeilen übernehmen:
+   ```yaml
+   type: grid
+   cards:
+     - type: custom:section-ref-card   # Quelle wird gleich in der Karte gewählt
+   ```
 
-```yaml
-type: grid
-cards:
-  - type: custom:section-ref-card
-    dashboard: dashboard-quelle      # URL des Quell-Dashboards
-    ref: steckdosen-x7k2             # Kennung des Abschnitts (ref_id)
-```
+3. **Abschnitt auswählen:** Speichern und das Ziel-Dashboard öffnen. Dort zeigt die Karte „Abschnitt auswählen“. Nacheinander Dashboard, Ansicht und Abschnitt antippen.
+4. **Kennung vergeben:** In derselben Karte auf „Kennung vergeben“ tippen. Hat der Abschnitt schon eine Kennung, entfällt dieser Schritt. Im Quell-Dashboard ist nichts von Hand einzutragen.
+5. **Zeilen übernehmen:** Auf „Kopieren“ tippen und im Editor des Ziel-Dashboards die Zeile `- type: custom:section-ref-card` durch die kopierten Zeilen ersetzen. Der Bindestrich bleibt vor `type`, `dashboard` und `ref` stehen genau darunter:
+
+   ```yaml
+   type: grid
+   cards:
+     - type: custom:section-ref-card
+       dashboard: dashboard-quelle      # URL des Quell-Dashboards
+       ref: steckdosen-x7k2             # Kennung des Abschnitts (ref_id)
+   ```
+
+6. **Fertig:** Nach dem Speichern erscheint der Abschnitt. Geändert wird er ab jetzt nur noch im Quell-Dashboard.
+
+In einem normalen Dashboard geht es kürzer: Karte hinzufügen → „Section Ref Card“ und die Quelle direkt im Karteneditor wählen. Das Kopieren entfällt.
+
+### Kennung nachsehen oder selbst eintragen
+
+Im Quell-Dashboard den Abschnitt bearbeiten → „Code-Editor anzeigen“. Die Kennung steht in der Zeile `ref_id`, meist ganz unten. Dort lässt sie sich auch von Hand eintragen; sie darf im Quell-Dashboard nur einmal vorkommen.
+
+### Wenn ein Hinweis erscheint
+
+| Hinweis | Was zu tun ist |
+|---|---|
+| Quelle nicht gefunden | Der Abschnitt wurde gelöscht oder in ein anderes Dashboard verschoben. Über „Abschnitt auswählen“ einen neuen wählen und die Zeilen ersetzen |
+| Quelle nicht eindeutig | Der Abschnitt wurde dupliziert. Über „Abschnitt auswählen“ die Kopie antippen und „Neue Kennung vergeben“, danach erscheint das Original wieder. An den Zeilen ändert sich nichts |
+| Feste Kennung fehlt | Eintrag aus einer älteren Version, der nur die Nummer kennt. Weiter ab Schritt 3 |
 
 ## Alle Optionen
 
